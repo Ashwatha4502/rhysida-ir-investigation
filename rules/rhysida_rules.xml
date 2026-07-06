@@ -1,0 +1,148 @@
+<group name="rhysida,ransomware,threat-hunting">
+
+  <!-- Base rule: catch all Rhysida simulation events -->
+  <rule id="100100" level="3">
+    <program_name>RHYSIDA_SIM</program_name>
+    <description>Rhysida ransomware simulation event detected</description>
+    <group>rhysida</group>
+  </rule>
+
+  <!-- T1566.001 — Spearphishing -->
+  <rule id="100101" level="12">
+    <if_sid>100100</if_sid>
+    <match>T1566.001</match>
+    <description>MITRE T1566.001: Spearphishing attachment — malicious file opened by staff</description>
+    <mitre><id>T1566.001</id></mitre>
+    <group>initial_access,phishing</group>
+  </rule>
+
+  <!-- T1078 — Valid Accounts VPN -->
+  <rule id="100102" level="13">
+    <if_sid>100100</if_sid>
+    <match>T1078</match>
+    <description>MITRE T1078: Stolen credentials used for VPN authentication</description>
+    <mitre><id>T1078</id></mitre>
+    <group>initial_access,valid_accounts</group>
+  </rule>
+
+  <!-- T1059.001 — PowerShell -->
+  <rule id="100103" level="13">
+    <if_sid>100100</if_sid>
+    <match>T1059.001</match>
+    <description>MITRE T1059.001: Encoded PowerShell execution detected — C2 staging</description>
+    <mitre><id>T1059.001</id></mitre>
+    <group>execution,powershell</group>
+  </rule>
+
+  <!-- T1072 — PsExec -->
+  <rule id="100104" level="13">
+    <if_sid>100100</if_sid>
+    <match>T1072</match>
+    <description>MITRE T1072: PsExec remote execution on Epic EHR server</description>
+    <mitre><id>T1072</id></mitre>
+    <group>execution,psexec</group>
+  </rule>
+
+  <!-- T1053.005 — Scheduled Task -->
+  <rule id="100105" level="12">
+    <if_sid>100100</if_sid>
+    <match>T1053.005</match>
+    <description>MITRE T1053.005: Malicious scheduled task created for persistence</description>
+    <mitre><id>T1053.005</id></mitre>
+    <group>persistence,scheduled_task</group>
+  </rule>
+
+  <!-- T1136.001 — New Account -->
+  <rule id="100106" level="14">
+    <if_sid>100100</if_sid>
+    <match>T1136.001</match>
+    <description>MITRE T1136.001: Backdoor local admin account created by attacker</description>
+    <mitre><id>T1136.001</id></mitre>
+    <group>persistence,new_account</group>
+  </rule>
+
+  <!-- T1068 — Zerologon -->
+  <rule id="100107" level="15">
+    <if_sid>100100</if_sid>
+    <match>T1068</match>
+    <description>MITRE T1068: Zerologon CVE-2020-1472 — Domain Admin privileges obtained</description>
+    <mitre><id>T1068</id></mitre>
+    <group>privilege_escalation,zerologon</group>
+  </rule>
+
+  <!-- T1562.001 — Disable Defender -->
+  <rule id="100108" level="14">
+    <if_sid>100100</if_sid>
+    <match>T1562.001</match>
+    <description>MITRE T1562.001: Security tools disabled — Windows Defender and EDR agent</description>
+    <mitre><id>T1562.001</id></mitre>
+    <group>defense_evasion,disable_security</group>
+  </rule>
+
+  <!-- T1070.001 — Clear Logs -->
+  <rule id="100109" level="14">
+    <if_sid>100100</if_sid>
+    <match>T1070.001</match>
+    <description>MITRE T1070.001: Windows event logs cleared by attacker</description>
+    <mitre><id>T1070.001</id></mitre>
+    <group>defense_evasion,log_clearing</group>
+  </rule>
+
+  <!-- T1003.001 — LSASS Dump -->
+  <rule id="100110" level="15">
+    <if_sid>100100</if_sid>
+    <match>T1003.001</match>
+    <description>MITRE T1003.001: LSASS memory dump — credential harvesting via ProcDump</description>
+    <mitre><id>T1003.001</id></mitre>
+    <group>credential_access,lsass</group>
+  </rule>
+
+  <!-- T1018 — Network Scan -->
+  <rule id="100111" level="12">
+    <if_sid>100100</if_sid>
+    <match>T1018</match>
+    <description>MITRE T1018: Internal network scan for additional targets</description>
+    <mitre><id>T1018</id></mitre>
+    <group>discovery,network_scan</group>
+  </rule>
+
+  <!-- T1083 — PHI Enumeration -->
+  <rule id="100112" level="14">
+    <if_sid>100100</if_sid>
+    <match>T1083</match>
+    <description>MITRE T1083: PHI file share enumeration — 791784 patient records identified</description>
+    <mitre><id>T1083</id></mitre>
+    <group>discovery,phi_enumeration</group>
+  </rule>
+
+  <!-- T1021.001 — RDP Lateral Movement -->
+  <rule id="100113" level="13">
+    <if_sid>100100</if_sid>
+    <match>T1021.001</match>
+    <description>MITRE T1021.001: RDP lateral movement to Epic EHR server</description>
+    <mitre><id>T1021.001</id></mitre>
+    <group>lateral_movement,rdp</group>
+  </rule>
+
+  <!-- T1048 — Exfiltration -->
+  <rule id="100114" level="15">
+    <if_sid>100100</if_sid>
+    <match>T1048</match>
+    <description>MITRE T1048: PHI exfiltration — 791784 patient records sent to C2</description>
+    <mitre><id>T1048</id></mitre>
+    <group>exfiltration,phi_theft</group>
+  </rule>
+
+  <!-- T1486 — Ransomware Encryption -->
+  <rule id="100115" level="15">
+    <if_sid>100100</if_sid>
+    <match>T1486</match>
+    <description>MITRE T1486: Ransomware deployed — all systems encrypted, Epic EHR offline</description>
+    <mitre><id>T1486</id></mitre>
+    <group>impact,ransomware</group>
+  </rule>
+
+</group>
+# lateral movement rules
+# exfiltration and encryption rules
+# tuned severity
